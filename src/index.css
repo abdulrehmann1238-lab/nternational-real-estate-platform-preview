@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F8F7F3;
+  --color-pure: #FFFFFF;
+  --color-charcoal: #242723;
+  --color-olive: #74796F;
+  --color-champagne: #B59A72;
+  --color-sand: #EAE5DC;
+  --color-stone: #DCD8CF;
+  --color-forest: #45544A;
+  --color-sage: #E9EEE8;
+
+  --font-sans: "Inter", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Manrope", "Noto Sans Arabic", sans-serif;
+  --font-editorial: "Cormorant Garamond", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F8F7F3;
+    color: #242723;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes loadingLine {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-loading-line {
+  animation: loadingLine 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-loading-line,
+  .animate-fade-in-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F7F3;
+}
+::-webkit-scrollbar-thumb {
+  background: #DCD8CF;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B59A72;
+}
